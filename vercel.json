@@ -1,0 +1,28 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!sw\\.js|workbox-.*\\.js|manifest\\.webmanifest|favicon\\.(?:svg|png)|apple-touch-icon\\.png|elrub-logo\\.png|pwa-.*\\.png|maskable-icon-.*\\.png|assets/.*).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ]
+}

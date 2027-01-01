@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-brand: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+
+  /* ELRUB Brand Theme: remapping indigo -> Burnt Copper so accent stays unified */
+  --color-indigo-50: #fdf5ee;
+  --color-indigo-100: #fae7d6;
+  --color-indigo-200: #f3cba9;
+  --color-indigo-300: #e9a672;
+  --color-indigo-400: #db7c3c;
+  --color-indigo-500: #c56324;
+  --color-indigo-600: #b8561c;
+  --color-indigo-700: #994316;
+  --color-indigo-800: #7c3615;
+  --color-indigo-900: #652e15;
+  --color-indigo-950: #371509;
+
+  /* ELRUB Warm Neutrals: remapping slate -> Warm Ivory / Stone / Matte Charcoal */
+  --color-slate-50: #f7f4ee;
+  --color-slate-100: #efebe2;
+  --color-slate-200: #e2dcd0;
+  --color-slate-300: #ccc4b5;
+  --color-slate-400: #979188;
+  --color-slate-500: #7f7a74;
+  --color-slate-600: #5c5752;
+  --color-slate-700: #43403c;
+  --color-slate-800: #2e2c29;
+  --color-slate-900: #21201d;
+  --color-slate-950: #151412;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  /* Subtle warm scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(127, 122, 116, 0.35);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(127, 122, 116, 0.55);
+  }
+}
+
+.font-brand {
+  font-family: var(--font-brand);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Recharts focus outline cleanup */
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+
+/* Crisp subtle enter animation */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.2s ease-out;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.16s ease-out;
+}
