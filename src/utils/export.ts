@@ -52,12 +52,12 @@ export function exportBackupJSON(state: AppState): void {
   const payload = {
     ...state,
     exportedAt: new Date().toISOString(),
-    app: 'ELRUB',
+    app: 'Rubel',
   };
   const dateTag = new Date().toISOString().slice(0, 10);
   triggerDownload(
     JSON.stringify(payload, null, 2),
-    `elrub-backup-${dateTag}.json`,
+    `rubel-backup-${dateTag}.json`,
     'application/json;charset=utf-8;'
   );
 }
@@ -75,6 +75,6 @@ export function parseBackupJSON(text: string): { state?: AppState; error?: strin
     const normalized = migrateAndNormalizeState(parsed);
     return { state: normalized };
   } catch {
-    return { error: 'Could not parse JSON file. Please select a valid ELRUB backup.' };
+    return { error: 'Could not parse JSON file. Please select a valid Rubel backup.' };
   }
 }

@@ -82,7 +82,7 @@ export default function App() {
   const handleInstallApp = async () => {
     const outcome = await promptInstall();
     if (outcome === 'accepted') {
-      notify('ELRUB installed!', 'success');
+      notify('Rubel installed!', 'success');
     }
   };
 
@@ -355,7 +355,7 @@ export default function App() {
 
       <footer className="mx-auto w-full max-w-6xl px-4 pb-6 text-center text-xs text-slate-400 sm:px-6 dark:text-slate-500">
         <span className="font-brand tracking-[0.18em] text-slate-600 dark:text-slate-300">
-          ELRUB
+          RUBEL
         </span>{' '}
         · Your money, simplified · Saved locally · Schema v{state.schemaVersion}
       </footer>

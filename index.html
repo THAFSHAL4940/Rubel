@@ -3,16 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>ELRUB — Your Money, Simplified</title>
+    <title>Rubel — Your Money, Simplified</title>
     <meta
       name="description"
-      content="ELRUB — Your money, simplified. A clean, offline-ready personal monthly expense tracker for INR budgets, spending trends, and local backups."
+      content="Rubel — Your money, simplified. A clean, offline-ready personal monthly expense tracker for INR budgets, spending trends, and local backups."
     />
     <meta name="theme-color" content="#242321" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="ELRUB" />
+    <meta name="apple-mobile-web-app-title" content="Rubel" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -24,7 +24,7 @@
     />
     <script>
       try {
-        var raw = localStorage.getItem('elrub_state_v1') || localStorage.getItem('rupeeledger_state_v1');
+        var raw = localStorage.getItem('rubel_state_v1') || localStorage.getItem('elrub_state_v1') || localStorage.getItem('rupeeledger_state_v1');
         var theme = raw ? JSON.parse(raw).theme : null;
         if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
           document.documentElement.classList.add('dark');

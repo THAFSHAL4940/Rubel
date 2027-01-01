@@ -1,9 +1,10 @@
 import type { Category, PaymentMode } from './types';
 
-export const STORAGE_KEY = 'elrub_state_v1';
-export const LEGACY_STORAGE_KEY = 'rupeeledger_state_v1';
-export const SCHEMA_VERSION = 1;
+export const STORAGE_KEY = 'rubel_state_v1';
+export const LEGACY_STORAGE_KEYS = ['elrub_state_v1', 'rupeeledger_state_v1'];
+export const SCHEMA_VERSION = 2;
 export const DEFAULT_MONTHLY_BUDGET = 50000;
+export const DEFAULT_WEEKLY_BUDGET = 12500;
 
 export const PAYMENT_MODES: PaymentMode[] = ['UPI', 'Card', 'Cash', 'Net Banking'];
 

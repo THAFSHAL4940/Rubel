@@ -1,5 +1,12 @@
-import type { Expense, MonthKey, PaymentMode } from '../types';
-import { generateId, getDaysInMonth, parseMonthKey, shiftMonthKey } from './format';
+import type { Expense, MonthKey, PaymentMode, SavingsGoal, UpcomingExpense } from '../types';
+import {
+  addMonthsToDateString,
+  generateId,
+  getDaysInMonth,
+  parseMonthKey,
+  shiftMonthKey,
+  toDateString,
+} from './format';
 
 interface SampleTemplate {
   title: string;
@@ -226,11 +233,125 @@ function buildExpensesForMonth(
 export function generateSampleData(activeMonthKey: MonthKey): {
   expenses: Expense[];
   budgets: Record<MonthKey, number>;
+  weeklyBudgets: Record<MonthKey, number>;
+  defaultCategoryBudgets: Record<string, number>;
+  goals: SavingsGoal[];
+  upcomingExpenses: UpcomingExpense[];
 } {
   const prevMonthKey = shiftMonthKey(activeMonthKey, -1);
 
   const currentExpenses = buildExpensesForMonth(activeMonthKey, CURRENT_MONTH_TEMPLATES);
   const prevExpenses = buildExpensesForMonth(prevMonthKey, PREV_MONTH_TEMPLATES);
+
+  const todayStr = toDateString(new Date());
+  const nowIso = new Date().toISOString();
+
+  const shiftDays = (days: number): string => {
+    const d = new Date();
+    d.setDate(d.getDate() + days);
+    return toDateString(d);
+  };
+
+  const goals: SavingsGoal[] = [
+    {
+      id: generateId('goal'),
+      name: 'New Laptop & Desk Setup',
+      type: 'savings',
+      targetAmount: 50000,
+      currentAmount: 18500,
+      targetDate: addMonthsToDateString(todayStr, 6),
+      color: '#c56324',
+      notes: 'Saving steadily over 6 months',
+      contributions: [
+        {
+          id: generateId('cnt'),
+          amount: 10000,
+          date: addMonthsToDateString(todayStr, -1),
+          note: 'Initial transfer',
+        },
+        {
+          id: generateId('cnt'),
+          amount: 8500,
+          date: todayStr,
+          note: 'Monthly allocation',
+        },
+      ],
+      createdAt: nowIso,
+      updatedAt: nowIso,
+    },
+    {
+      id: generateId('goal'),
+      name: '6-Month Emergency Fund',
+      type: 'emergency',
+      targetAmount: 210000,
+      currentAmount: 95000,
+      targetDate: addMonthsToDateString(todayStr, 12),
+      emergencyMonths: 6,
+      monthlyExpenseBasis: 35000,
+      color: '#10b981',
+      notes: 'Kept in liquid savings / FD for peace of mind',
+      contributions: [
+        {
+          id: generateId('cnt'),
+          amount: 95000,
+          date: addMonthsToDateString(todayStr, -1),
+          note: 'Existing emergency cushion',
+        },
+      ],
+      createdAt: nowIso,
+      updatedAt: nowIso,
+    },
+  ];
+
+  const upcomingExpenses: UpcomingExpense[] = [
+    {
+      id: generateId('upc'),
+      title: 'Credit Card Bill Payment',
+      amount: 6450,
+      categoryId: 'bills-utilities',
+      dueDate: shiftDays(4),
+      paymentMode: 'Net Banking',
+      recurrence: 'monthly',
+      notes: 'Auto-debit check before due date',
+      createdAt: nowIso,
+      updatedAt: nowIso,
+    },
+    {
+      id: generateId('upc'),
+      title: 'Annual Health Insurance Renewal',
+      amount: 14500,
+      categoryId: 'health',
+      dueDate: shiftDays(18),
+      paymentMode: 'Card',
+      recurrence: 'yearly',
+      notes: 'Family floater policy renewal',
+      createdAt: nowIso,
+      updatedAt: nowIso,
+    },
+    {
+      id: generateId('upc'),
+      title: 'Fiber Broadband Bill',
+      amount: 999,
+      categoryId: 'bills-utilities',
+      dueDate: shiftDays(9),
+      paymentMode: 'UPI',
+      recurrence: 'monthly',
+      createdAt: nowIso,
+      updatedAt: nowIso,
+    },
+    {
+      id: generateId('upc'),
+      title: 'Weekend Trip Booking',
+      amount: 7500,
+      categoryId: 'other',
+      dueDate: shiftDays(26),
+      paymentMode: 'Card',
+      recurrence: 'none',
+      notes: 'Train tickets & homestay advance',
+      createdAt: nowIso,
+      updatedAt: nowIso,
+    },
+  ];
 
   return {
     expenses: [...currentExpenses, ...prevExpenses],
@@ -238,5 +359,20 @@ export function generateSampleData(activeMonthKey: MonthKey): {
       [activeMonthKey]: 55000,
       [prevMonthKey]: 50000,
     },
+    weeklyBudgets: {
+      [activeMonthKey]: 13750,
+      [prevMonthKey]: 12500,
+    },
+    defaultCategoryBudgets: {
+      'food-dining': 8000,
+      'transport-fuel': 5000,
+      'bills-utilities': 22000,
+      shopping: 5000,
+      subscriptions: 2000,
+      health: 3000,
+      investments: 10000,
+    },
+    goals,
+    upcomingExpenses,
   };
 }

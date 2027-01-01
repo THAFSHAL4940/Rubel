@@ -1,4 +1,4 @@
-# ELRUB — Your Money, Simplified
+# Rubel — Your Money, Simplified
 
 A clean, offline-ready personal monthly expense tracker built with **React**, **TypeScript**, **Vite**, **Tailwind CSS**, **Recharts**, and **vite-plugin-pwa**.
 
@@ -9,7 +9,7 @@ A clean, offline-ready personal monthly expense tracker built with **React**, **
 - **Quick expense entry** (title optional, category required), 8 default categories plus custom categories, payment modes (`UPI`, `Card`, `Cash`, `Net Banking`), inline editing, and confirmed deletion.
 - **Search, filters & sorting** with reactive **Category Donut** and **Daily Spending Trend Bar** charts.
 - **Offline PWA support** — installable on Android, iOS, and desktop with automatic offline asset caching.
-- **Data portability** — CSV export (monthly or all), JSON backup export/import (replace or merge), sample data loader, and versioned `localStorage` persistence (`elrub_state_v1`).
+- **Data portability** — CSV export (monthly or all), JSON backup export/import (replace or merge), sample data loader, and versioned `localStorage` persistence (`rubel_state_v1`).
 
 ## Local Development
 

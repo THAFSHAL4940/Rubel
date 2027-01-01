@@ -81,13 +81,13 @@ export function Header({
         {/* Brand */}
         <div className="flex items-center gap-3">
           <img
-            src="/elrub-logo.png"
-            alt="ELRUB logo"
+            src="/rubel-logo.png"
+            alt="Rubel logo"
             className="h-9.5 w-9.5 shrink-0 rounded-xl shadow-sm shadow-black/20 ring-1 ring-black/10 dark:ring-white/10"
           />
           <div className="leading-none">
             <h1 className="font-brand text-lg font-semibold tracking-[0.22em] text-slate-900 dark:text-[#efebe2]">
-              ELRUB
+              RUBEL
             </h1>
             <div className="mt-1 hidden items-center gap-1.5 sm:flex">
               <span className="h-[1.5px] w-3.5 rounded-full bg-indigo-500" />
@@ -105,7 +105,7 @@ export function Header({
               type="button"
               onClick={onInstallApp}
               className="hidden h-9 items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 text-xs font-semibold text-indigo-700 transition-colors hover:bg-indigo-100 sm:inline-flex dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300 dark:hover:bg-indigo-500/25"
-              title="Install ELRUB as an offline app"
+              title="Install Rubel as an offline app"
             >
               <Download className="h-3.5 w-3.5" />
               Install App

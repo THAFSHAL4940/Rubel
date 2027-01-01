@@ -418,12 +418,12 @@ export function SettingsModal({
             {isAppInstalled ? (
               <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-xs font-medium text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
-                ELRUB is installed and ready to use offline on this device.
+                Rubel is installed and ready to use offline on this device.
               </div>
             ) : canInstallApp ? (
               <div className="flex flex-col gap-2.5 rounded-xl border border-indigo-200 bg-indigo-50/60 p-3.5 sm:flex-row sm:items-center sm:justify-between dark:border-indigo-500/30 dark:bg-indigo-500/10">
                 <p className="text-xs text-slate-700 dark:text-slate-300">
-                  Install ELRUB on your phone or computer for full-screen, offline access.
+                  Install Rubel on your phone or computer for full-screen, offline access.
                 </p>
                 <button
                   type="button"
@@ -437,7 +437,7 @@ export function SettingsModal({
             ) : isIOS ? (
               <p className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs leading-relaxed text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-300">
                 On iPhone/iPad Safari, tap <strong>Share</strong> →{' '}
-                <strong>Add to Home Screen</strong> to install ELRUB for offline use.
+                <strong>Add to Home Screen</strong> to install Rubel for offline use.
               </p>
             ) : (
               <p className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs leading-relaxed text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-300">

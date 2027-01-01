@@ -12,15 +12,15 @@ export default defineConfig({
       includeAssets: [
         'favicon.svg',
         'favicon.png',
-        'elrub-logo.png',
+        'rubel-logo.png',
         'apple-touch-icon.png',
         'pwa-192x192.png',
         'pwa-512x512.png',
         'maskable-icon-512x512.png',
       ],
       manifest: {
-        name: 'ELRUB — Your Money, Simplified',
-        short_name: 'ELRUB',
+        name: 'Rubel — Your Money, Simplified',
+        short_name: 'Rubel',
         description:
           'Your money, simplified. A clean, offline-ready personal monthly expense tracker for INR budgets, spending trends, and local backups.',
         theme_color: '#242321',

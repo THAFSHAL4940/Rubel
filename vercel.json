@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/((?!sw\\.js|workbox-.*\\.js|manifest\\.webmanifest|favicon\\.(?:svg|png)|apple-touch-icon\\.png|elrub-logo\\.png|pwa-.*\\.png|maskable-icon-.*\\.png|assets/.*).*)",
+      "source": "/((?!sw\\.js|workbox-.*\\.js|manifest\\.webmanifest|favicon\\.(?:svg|png)|apple-touch-icon\\.png|rubel-logo\\.png|pwa-.*\\.png|maskable-icon-.*\\.png|assets/.*).*)",
       "destination": "/index.html"
     }
   ],

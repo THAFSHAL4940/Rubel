@@ -166,3 +166,100 @@ export function slugifyCategoryName(name: string): string {
     .replace(/^-+|-+$/g, '');
   return base || `cat-${Date.now().toString(36)}`;
 }
+
+export interface MonthWeekRange {
+  weekNumber: number;
+  label: string;
+  startDate: string; // YYYY-MM-DD
+  endDate: string; // YYYY-MM-DD
+  startDay: number;
+  endDay: number;
+  isCurrentWeek: boolean;
+}
+
+/**
+ * Splits a month into clean 7-day budget weeks (Week 1: 1-7, Week 2: 8-14, ..., Week 5: 29-end).
+ */
+export function getWeeksForMonth(monthKey: MonthKey): MonthWeekRange[] {
+  const { year, month } = parseMonthKey(monthKey);
+  const totalDays = getDaysInMonth(monthKey);
+  const shortMonth = MONTH_NAMES_SHORT[month - 1];
+  const todayStr = toDateString(new Date());
+
+  const weeks: MonthWeekRange[] = [];
+  let startDay = 1;
+  let weekNumber = 1;
+
+  while (startDay <= totalDays) {
+    const endDay = Math.min(totalDays, startDay + 6);
+    const startDate = `${year}-${String(month).padStart(2, '0')}-${String(startDay).padStart(2, '0')}`;
+    const endDate = `${year}-${String(month).padStart(2, '0')}-${String(endDay).padStart(2, '0')}`;
+    weeks.push({
+      weekNumber,
+      label: `Week ${weekNumber} (${startDay}–${endDay} ${shortMonth})`,
+      startDate,
+      endDate,
+      startDay,
+      endDay,
+      isCurrentWeek: todayStr >= startDate && todayStr <= endDate,
+    });
+    startDay = endDay + 1;
+    weekNumber += 1;
+  }
+
+  return weeks;
+}
+
+/**
+ * Adds months to a YYYY-MM-DD string, clamping day to the target month's length.
+ */
+export function addMonthsToDateString(dateStr: string, months: number): string {
+  const [yStr, mStr, dStr] = dateStr.split('-');
+  const y = Number(yStr);
+  const m = Number(mStr);
+  const d = Number(dStr);
+  if (!y || !m || !d) return toDateString(new Date());
+
+  const targetMonthIndex = m - 1 + months;
+  const targetYear = y + Math.floor(targetMonthIndex / 12);
+  const normalizedMonth = ((targetMonthIndex % 12) + 12) % 12;
+  const maxDay = new Date(targetYear, normalizedMonth + 1, 0).getDate();
+  const safeDay = Math.min(d, maxDay);
+
+  return `${targetYear}-${String(normalizedMonth + 1).padStart(2, '0')}-${String(safeDay).padStart(2, '0')}`;
+}
+
+export function addYearsToDateString(dateStr: string, years: number): string {
+  return addMonthsToDateString(dateStr, years * 12);
+}
+
+/**
+ * Returns integer days between today (local) and a YYYY-MM-DD date string.
+ * Negative = past/overdue, 0 = today, positive = days in the future.
+ */
+export function getDaysUntilDate(dateStr: string): number {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  if (!y || !m || !d) return 0;
+  const now = new Date();
+  const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const targetMidnight = new Date(y, m - 1, d).getTime();
+  return Math.round((targetMidnight - todayMidnight) / (1000 * 60 * 60 * 24));
+}
+
+/**
+ * Calculates remaining months from today until targetDate (fractional, minimum 1 for monthly plan math).
+ */
+export function getMonthsUntilDate(targetDate: string): number {
+  const days = getDaysUntilDate(targetDate);
+  if (days <= 0) return 0;
+  return Math.max(0.25, Math.round((days / 30.4375) * 10) / 10);
+}
+
+/**
+ * Formats a YYYY-MM-DD string as "15 Jan 2027" (without "Today"/"Yesterday" substitution).
+ */
+export function formatShortDate(dateStr: string): string {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  if (!y || !m || !d) return dateStr;
+  return `${String(d).padStart(2, '0')} ${MONTH_NAMES_SHORT[m - 1]} ${y}`;
+}
